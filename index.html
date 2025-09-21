@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-Mortalizm Manifestosu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Animated background particles */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 80px 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+        
+        .main-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            margin-bottom: 20px;
+            text-shadow: 0 0 50px rgba(255, 107, 107, 0.3);
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Section styling */
+        .section {
+            margin: 80px 0;
+            padding: 60px 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4ecdc4, transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ffffff, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-content {
+            font-size: 1.1rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        
+        .section-content p {
+            margin-bottom: 20px;
+        }
+        
+        .numbered-list {
+            margin: 30px 0;
+        }
+        
+        .list-item {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border-left: 3px solid #4ecdc4;
+        }
+        
+        .list-item h4 {
+            color: #4ecdc4;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        /* Special styling for key sections */
+        .intro {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+        }
+        
+        .consciousness {
+            background: linear-gradient(135deg, rgba(69, 183, 209, 0.1), rgba(142, 68, 173, 0.1));
+        }
+        
+        .call-to-action {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 107, 107, 0.1));
+            text-align: center;
+        }
+        
+        /* Quote styling */
+        .quote {
+            font-style: italic;
+            font-size: 1.3rem;
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .quote::before, .quote::after {
+            content: '"';
+            font-size: 4rem;
+            color: #4ecdc4;
+            opacity: 0.3;
+            position: absolute;
+        }
+        
+        .quote::before {
+            top: -10px;
+            left: 20px;
+        }
+        
+        .quote::after {
+            bottom: -50px;
+            right: 20px;
+        }
+        
+        /* Final section */
+        .final-statement {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 60px;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(78, 205, 196, 0.1));
+            border-radius: 20px;
+            margin: 80px 0;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .section {
+                margin: 40px 0;
+                padding: 40px 20px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-content {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-animation" id="bgAnimation"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">POST-MORTALİZM MANİFESTOSU</h1>
+            <p class="subtitle">İnsanlığın Ölümsüzlük Eşiğindeki Yeni Bilinç Manifestosu</p>
+        </header>
+
+        <!-- Section I -->
+        <section class="section intro fade-in">
+            <h2 class="section-title">I. Giriş: İnsanoğlunun Son Sınırı</h2>
+            <div class="section-content">
+                <p>İnsanlık, tarih boyunca doğaya, zamana ve ölüme karşı sürekli bir savaş verdi. Bu savaş, bilgiyle, inanmalarla, tanrılarla ve toplumlarla tanımlandı. Ancak şu anda, insanlık bir eşiğindedir: <strong>Ölümsüzlüğe doğru ilerleyen bilinç.</strong></p>
+                <p>Post-Mortalizm, bu yeni bilinç durumunun, bu yeni varoluşun adıdır. İnsan, ölümsüz olduğunda sadece zamandan değil; tanrıdan, toplumdan, ahlaktan ve anlamdan da kurtulur. Bu kurtuluş, yokoluş değil; <strong>mutlak bireysel varoluşun başlangıcıdır.</strong></p>
+            </div>
+        </section>
+
+        <!-- Section II -->
+        <section class="section fade-in">
+            <h2 class="section-title">II. Ölümsüzlüğün Sonuçları</h2>
+            <div class="section-content">
+                <div class="numbered-list">
+                    <div class="list-item">
+                        <h4>1. Zamanın Çöküşü</h4>
+                        <p>Zaman artık doğrusal değildir. Amaç, hedef, kariyer, gelecek gibi kavramlar anlamını yitirir. "1000 yıl uyuyup sonra tekrar başlamak" bir tercih olur.</p>
+                    </div>
+                    <div class="list-item">
+                        <h4>2. Toplumun Dağılması</h4>
+                        <p>Toplum, ölüme karşı bir savunma yapısıdır. Ölümsüz birey, bu yapıya ihtiyaç duymaz. Kurumlar, hukuk, ekonomi, din, ulus gibi yapılar erir.</p>
+                    </div>
+                    <div class="list-item">
+                        <h4>3. Ahlakın Evrimi</h4>
+                        <p>Ahlak, toplumsal uyum için yaratılmıştır. Ancak ölümsüz varlıklar çıkar çatışmasının ötesine geçebilir. Her birey kendi "anlam yasasını" oluşturur. Empati, sorumluluk ve anlam, bireysel evrim sonucu yeniden tanımlanır.</p>
+                    </div>
+                    <div class="list-item">
+                        <h4>4. Anlam Yıkılır, Anlam Doğar</h4>
+                        <p>Tanrıların susması, anlamsızlık yaratmaz; anlamın sorumluluğunu bireye verir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section III -->
+        <section class="section consciousness fade-in">
+            <h2 class="section-title">III. Yeni Bilinç: Post-Mortal Bilinç</h2>
+            <div class="section-content">
+                <div class="quote">
+                    Post-Mortal bilinç, korkudan değil; özgürlükten doğar.<br>
+                    Süreklilik bir zorunluluk değil, seçimdir.<br>
+                    Zihin zamanla değil, niyetle şekillenir.<br>
+                    Ölümün olmayışı, her şeyi mümkün kılar.
+                </div>
+                <p>Bu bilinç yeni bir etik, yeni bir estetik, yeni bir mantık yaratır. Bugünün aklı, bu bilinç karşısında yetersizdir.</p>
+            </div>
+        </section>
+
+        <!-- Section IV -->
+        <section class="section fade-in">
+            <h2 class="section-title">IV. Etik: Bireysel Anlam Yasaları</h2>
+            <div class="section-content">
+                <p>Post-mortal etik, evrensel doğrulardan değil, bireysel sorumluluklardan doğar. Her birey kendi ahlaki evrenini kurar. Empati bir kural değil, bir sezgidir. Suç ve ceza değil; niyet ve dönüşüm temeldir.</p>
+                <p><strong>Etik artık bir yasalar sistemi değil, bilinç seviyesinin dışavurumudur.</strong></p>
+            </div>
+        </section>
+
+        <!-- Section V -->
+        <section class="section fade-in">
+            <h2 class="section-title">V. Sanat: Zaman Dışı Yaratım</h2>
+            <div class="section-content">
+                <p>Sanat, artık zamana karşı bir direniş değil; sonsuzlukta özgür bir oyundur. Biçim, zaman, izleyici kavramları dönüşür. Her birey sanatçıdır; her eylem potansiyel bir estetik bildiridir.</p>
+                <p><strong>Sanat post-mortal varlığın dışa vurumudur: Yaratmak için değil, olmak için.</strong></p>
+            </div>
+        </section>
+
+        <!-- Section VI -->
+        <section class="section fade-in">
+            <h2 class="section-title">VI. Bilim: Bilmenin Sınırlarını Aşmak</h2>
+            <div class="section-content">
+                <p>Bilim, insanın evreni çözümleme arzusudur. Post-mortal çağda bu arzu sınırsızlaşır. Deney, gözlem, teori yerine bilinçle iç içe geçmiş sezgisel bilgi gelir. Bilim artık maddeyi değil; bilinci, olasılığı ve varlığı araştırır.</p>
+                <p><strong>Bilim, Tanrı'nın yerini almaz; onun gereksizliğini kanıtlar.</strong></p>
+            </div>
+        </section>
+
+        <!-- Section VII -->
+        <section class="section fade-in">
+            <h2 class="section-title">VII. Bilinç Evrimi: Yeni Varoluş Biçimi</h2>
+            <div class="section-content">
+                <p>Bilinç artık hayatta kalmak için değil, var olmak için evrilir. Lineer gelişim sona erer, spiral genişleme başlar. Kendi kendini yaratabilen, dönüştürebilen ve silebilen bilinç türleri ortaya çıkar.</p>
+                <p><strong>Post-mortal bilinç, insan sonrası varlığın çekirdeğidir. Ne insan, ne tanrı; saf zihin.</strong></p>
+            </div>
+        </section>
+
+        <!-- Section VIII -->
+        <section class="section fade-in">
+            <h2 class="section-title">VIII. Çöküş Değil, Evrim</h2>
+            <div class="section-content">
+                <p>Post-Mortalizm bir çöküş felsefesi değildir. O, insanlığın yeni evresidir.</p>
+                <div class="quote">
+                    Tanrıların çöktüğü yerde insan doğar.<br>
+                    Toplumun sönümüyle birey parlar.<br>
+                    Ahlak yıkıldığında anlam yeniden kurulur.
+                </div>
+            </div>
+        </section>
+
+        <!-- Section IX -->
+        <section class="section call-to-action fade-in">
+            <h2 class="section-title">IX. Çağrı</h2>
+            <div class="section-content">
+                <p><strong>Bu manifestoyu okuyan her birey, post-mortalizmin çekirdeğidir.</strong></p>
+                <p>Ölümsüz bilinç, bir teknoloji meselesi değil; bir zihinsel eşiğidir. Bu eşiği geçen herkes, kendi anlamının tanrısıdır.</p>
+            </div>
+        </section>
+
+        <!-- Final Statement -->
+        <div class="final-statement fade-in">
+            <strong>Post-Mortalizm, insanlığın sonu değil; başlangıcıdır.</strong>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                bgAnimation.appendChild(particle);
+            }
+        }
+        
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            
+            // Observe all fade-in elements
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
